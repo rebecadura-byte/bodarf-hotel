@@ -653,7 +653,17 @@
 
     // Inicialización de Firebase y Autenticación
     async function initFirebase() {
-      if (!firebaseConfig) {
+  
+const firebaseConfig = {
+  apiKey: "AIzaSyA1ARcv3jL4AKHITFeYPjEKFAOK8DbqQgg",
+  authDomain: "bodarf-hotel.firebaseapp.com",
+  projectId: "bodarf-hotel",
+  storageBucket: "bodarf-hotel.firebasestorage.app",
+  messagingSenderId: "1012514050192",
+  appId: "1:1012514050192:web:2475531e8e5c1b1d07c815"
+};
+
+ if (!firebaseConfig) {
         console.warn('Configuración de Firebase no encontrada.');
         return;
       }

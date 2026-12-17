@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirmación de Alojamiento | Nuestra Boda</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Ballet, Great Vibes, Pinyon Script y Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Configuración de Tailwind con la paleta personalizada -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              DEFAULT: '#5b5a30',
+              light: '#747341',
+              dark: '#424122',
+              soft: '#eef0e6',
+            },
+            burgundy: {
+              DEFAULT: '#320502',
+              light: '#4d100c',
+              muted: '#5e2420',
+            },
+            cream: {
+              DEFAULT: '#faf8f5',
+              warm: '#f5f2eb',
+              border: '#dfd9cd',
+            },
+          },
+          fontFamily: {
+            ballet: ['"Ballet"', 'cursive'],
+            script: ['"New Icon Script"', '"Great Vibes"', '"Pinyon Script"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilos base editoriales */
+    html, body {
+      background-color: #faf8f5;
+      color: #320502;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Fondo sutil con textura elegante */
+    .editorial-bg {
+      background-color: #faf8f5;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(91, 90, 48, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(50, 5, 2, 0.05) 0%, transparent 45%);
+    }
+
+    /* Marco fino de invitación de lujo */
+    .invitation-frame {
+      position: relative;
+      border: 1px solid rgba(91, 90, 48, 0.35);
+      box-shadow: 0 20px 50px -15px rgba(50, 5, 2, 0.08);
+    }
+
+    .invitation-frame::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(50, 5, 2, 0.14);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Transiciones suaves de pantallas */
+    .view-section {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .view-hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .view-active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animación para campos dinámicos de hotel */
+    .expand-panel {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, margin 0.4s ease;
+    }
+
+    .expand-panel.open {
+      max-height: 700px;
+      opacity: 1;
+      margin-top: 1.5rem;
+    }
+
+    /* Efecto sutil de aparición */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Personalización de scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5f2eb;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #5b5a30;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="editorial-bg min-h-screen flex flex-col justify-between antialiased selection:bg-olive selection:text-cream">
+
+  <!-- Contenedor principal -->
+  <main class="flex-grow flex items-center justify-center px-4 py-10 sm:py-16 w-full">
+    <div class="w-full max-w-2xl mx-auto">
+
+      <!-- ============================================= -->
+      <!-- 1. PANTALLA DE BIENVENIDA (PORTADA)           -->
+      <!-- ============================================= -->
+      <section id="view-welcome" class="view-section view-active">
+        <div class="invitation-frame bg-cream/95 backdrop-blur-sm rounded-2xl px-6 py-12 sm:px-14 sm:py-16 text-center animate-fade-up">
+
+          <!-- Ornamento superior -->
+          <div class="flex items-center justify-center gap-3 mb-6 opacity-80">
+            <span class="h-px w-10 sm:w-16 bg-olive/50"></span>
+            <svg class="w-5 h-5 text-olive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M12 2C12 7 7 12 2 12C7 12 12 17 12 22C12 17 17 12 22 12C17 12 12 7 12 2Z" />
+            </svg>
+            <span class="h-px w-10 sm:w-16 bg-olive/50"></span>
+          </div>
+
+          <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-olive font-semibold mb-4">
+            Alojamiento de Invitados
+          </p>
+
+          <h1 class="font-ballet text-6xl sm:text-7xl md:text-8xl text-burgundy leading-none my-4 select-none">
+            Nuestra Boda
+          </h1>
+
+          <p class="font-script text-2xl sm:text-3xl text-olive mt-2 mb-8">
+            Un día inolvidable
+          </p>
+
+          <div class="w-16 h-px bg-burgundy/25 mx-auto mb-8"></div>
+
+          <p class="text-lg sm:text-xl text-burgundy/90 leading-relaxed max-w-lg mx-auto mb-6">
+            Estamos preparando cada detalle con muchísimo cariño para que el día de nuestra boda sea simplemente genial e inolvidable.
+          </p>
+
+          <p class="text-base sm:text-lg text-burgundy/75 leading-relaxed max-w-md mx-auto mb-10 italic">
+            Como queremos ponéroslo lo más fácil posible, nos gustaría saber si necesitaréis alojamiento para coordinar todo con el hotel.
+          </p>
+
+          <button
+            id="btn-start"
+            type="button"
+            class="group relative inline-flex items-center justify-center gap-3 bg-olive hover:bg-olive-dark text-cream px-10 py-3.5 rounded-full text-lg tracking-wider uppercase font-medium transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 cursor-pointer"
+          >
+            <span>Continuar</span>
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+
+          <!-- Ornamento inferior -->
+          <div class="mt-10 text-xs uppercase tracking-[0.22em] text-olive/70">
+            Gracias por acompañarnos
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================= -->
+      <!-- 2. FORMULARIO DE ALOJAMIENTO                  -->
+      <!-- ============================================= -->
+      <section id="view-form" class="view-section view-hidden">
+        <div class="invitation-frame bg-cream/95 backdrop-blur-sm rounded-2xl px-6 py-10 sm:px-12 sm:py-14">
+
+          <!-- Botón volver -->
+          <button
+            id="btn-back-welcome"
+            type="button"
+            class="inline-flex items-center gap-1.5 text-sm uppercase tracking-[0.18em] text-olive hover:text-burgundy transition-colors mb-6 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg>
+            Volver
+          </button>
+
+          <div class="text-center mb-8">
+            <h2 class="font-ballet text-5xl sm:text-6xl text-burgundy leading-none mb-2">
+              Alojamiento
+            </h2>
+            <p class="font-script text-xl sm:text-2xl text-olive">
+              Confirmadnos vuestras preferencias
+            </p>
+          </div>
+
+          <!-- Nota destacada sobre el autobús -->
+          <div class="bg-cream-warm border border-olive/30 rounded-xl p-4 sm:p-5 mb-8 flex items-start gap-3.5">
+            <div class="mt-0.5 text-olive shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+              </svg>
+            </div>
+            <p class="text-base sm:text-lg text-burgundy/90 leading-snug italic">
+              «Nuestra intención es que el hotel esté situado cerca de la parada del autobús para facilitaros el desplazamiento.»
+            </p>
+          </div>
+
+          <form id="hotel-form" class="space-y-7" novalidate>
+            <!-- Nombre y apellidos -->
+            <div>
+              <label for="guest-name" class="block text-sm uppercase tracking-[0.18em] text-olive font-semibold mb-2">
+                Nombre y apellidos (o familia) <span class="text-burgundy">*</span>
+              </label>
+              <input
+                id="guest-name"
+                name="guestName"
+                type="text"
+                required
+                placeholder="Ej. Laura Gómez y Carlos Ruiz"
+                class="w-full bg-white/80 border border-cream-border focus:border-olive focus:ring-2 focus:ring-olive/20 rounded-xl px-4 py-3 text-lg text-burgundy placeholder:text-burgundy/35 outline-none transition-all"
+              />
+            </div>
+
+            <!-- Pregunta principal -->
+            <div>
+              <span class="block text-sm uppercase tracking-[0.18em] text-olive font-semibold mb-3">
+                ¿Necesitaréis alojamiento en el hotel? <span class="text-burgundy">*</span>
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="needsHotel" value="si" class="peer sr-only" />
+                  <div class="w-full text-center border border-cream-border bg-white/75 rounded-xl px-4 py-4 transition-all duration-200 peer-checked:border-olive peer-checked:bg-olive peer-checked:text-cream peer-checked:shadow-md hover:border-olive/60">
+                    <span class="block text-lg font-semibold">Sí, nos gustaría</span>
+                    <span class="block text-sm opacity-80 italic mt-0.5">Necesitaremos hotel</span>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="needsHotel" value="no" class="peer sr-only" />
+                  <div class="w-full text-center border border-cream-border bg-white/75 rounded-xl px-4 py-4 transition-all duration-200 peer-checked:border-burgundy peer-checked:bg-burgundy peer-checked:text-cream peer-checked:shadow-md hover:border-burgundy/50">
+                    <span class="block text-lg font-semibold">No, gracias</span>
+                    <span class="block text-sm opacity-80 italic mt-0.5">Ya tenemos alojamiento</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Campos dinámicos si selecciona SÍ -->
+            <div id="hotel-details-panel" class="expand-panel">
+              <div class="border-t border-cream-border pt-6 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- ¿Cuántos sois? -->
+                  <div>
+                    <label for="guest-count" class="block text-sm uppercase tracking-[0.16em] text-olive font-semibold mb-2">
+                      ¿Cuántos sois?
+                    </label>
+                    <div class="flex items-center border border-cream-border bg-white/80 rounded-xl overflow-hidden">
+                      <button type="button" data-step="-1" data-target="guest-count" class="step-btn px-4 py-3 text-burgundy hover:bg-cream-warm transition-colors text-xl leading-none cursor-pointer">−</button>
+                      <input
+                        id="guest-count"
+                        name="guestCount"
+                        type="number"
+                        min="1"
+                        max="20"
+                        value="2"
+                        class="w-full text-center bg-transparent py-2.5 text-xl font-semibold text-burgundy outline-none"
+                      />
+                      <button type="button" data-step="1" data-target="guest-count" class="step-btn px-4 py-3 text-burgundy hover:bg-cream-warm transition-colors text-xl leading-none cursor-pointer">+</button>
+                    </div>
+                  </div>
+
+                  <!-- ¿Cuántas habitaciones necesitáis? -->
+                  <div>
+                    <label for="room-count" class="block text-sm uppercase tracking-[0.16em] text-olive font-semibold mb-2">
+                      ¿Cuántas habitaciones?
+                    </label>
+                    <div class="flex items-center border border-cream-border bg-white/80 rounded-xl overflow-hidden">
+                      <button type="button" data-step="-1" data-target="room-count" class="step-btn px-4 py-3 text-burgundy hover:bg-cream-warm transition-colors text-xl leading-none cursor-pointer">−</button>
+                      <input
+                        id="room-count"
+                        name="roomCount"
+                        type="number"
+                        min="1"
+                        max="15"
+                        value="1"
+                        class="w-full text-center bg-transparent py-2.5 text-xl font-semibold text-burgundy outline-none"
+                      />
+                      <button type="button" data-step="1" data-target="room-count" class="step-btn px-4 py-3 text-burgundy hover:bg-cream-warm transition-colors text-xl leading-none cursor-pointer">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Notas opcionales -->
+                <div>
+                  <label for="guest-notes" class="block text-sm uppercase tracking-[0.16em] text-olive font-semibold mb-2">
+                    Comentarios o notas <span class="normal-case font-normal italic text-burgundy/60">(opcional)</span>
+                  </label>
+                  <textarea
+                    id="guest-notes"
+                    name="guestNotes"
+                    rows="3"
+                    placeholder="Cama de matrimonio, dos camas, cuna, alergias, horario de llegada..."
+                    class="w-full bg-white/80 border border-cream-border focus:border-olive focus:ring-2 focus:ring-olive/20 rounded-xl px-4 py-3 text-lg text-burgundy placeholder:text-burgundy/35 outline-none transition-all resize-none"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mensaje de error elegante -->
+            <div id="form-error" class="hidden rounded-xl border border-burgundy/30 bg-burgundy/5 px-4 py-3 text-burgundy text-base text-center"></div>
+
+            <!-- Botón enviar -->
+            <div class="pt-2 text-center">
+              <button
+                id="btn-submit"
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-burgundy hover:bg-burgundy-light text-cream px-12 py-3.5 rounded-full text-lg tracking-wider uppercase font-medium transition-all duration-300 shadow-md hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <span id="submit-text">Enviar respuesta</span>
+                <svg id="submit-spinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============================================= -->
+      <!-- 3. PANTALLA DE CONFIRMACIÓN FINAL             -->
+      <!-- ============================================= -->
+      <section id="view-thanks" class="view-section view-hidden">
+        <div class="invitation-frame bg-cream/95 backdrop-blur-sm rounded-2xl px-6 py-14 sm:px-14 sm:py-16 text-center">
+          <div class="w-16 h-16 rounded-full bg-olive/10 border border-olive/30 flex items-center justify-center mx-auto mb-6 text-olive">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
+          </div>
+
+          <h2 class="font-ballet text-6xl sm:text-7xl text-burgundy leading-none mb-3">
+            ¡Muchas gracias!
+          </h2>
+
+          <p class="font-script text-2xl sm:text-3xl text-olive mb-6">
+            Hemos recibido vuestra respuesta
+          </p>
+
+          <p id="thanks-message" class="text-lg sm:text-xl text-burgundy/85 leading-relaxed max-w-md mx-auto mb-10">
+            Gracias por ayudarnos a organizar todo con antelación. ¡Qué ganas de celebrarlo juntos!
+          </p>
+
+          <button
+            id="btn-new-response"
+            type="button"
+            class="inline-flex items-center justify-center border border-olive text-olive hover:bg-olive hover:text-cream px-8 py-2.5 rounded-full text-sm uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer"
+          >
+            Enviar otra respuesta
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================= -->
+      <!-- 4. PANEL DE ADMINISTRACIÓN (NOVIOS)           -->
+      <!-- ============================================= -->
+      <section id="view-admin" class="view-section view-hidden">
+        <div class="invitation-frame bg-cream/95 backdrop-blur-sm rounded-2xl px-5 py-8 sm:px-10 sm:py-10">
+
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-cream-border pb-5 mb-6">
+            <div>
+              <h2 class="font-ballet text-4xl sm:text-5xl text-burgundy leading-none">
+                Panel de Novios
+              </h2>
+              <p class="text-sm uppercase tracking-[0.18em] text-olive mt-1">
+                Gestión de alojamiento en tiempo real
+              </p>
+            </div>
+            <button
+              id="btn-close-admin"
+              type="button"
+              class="inline-flex items-center gap-1.5 text-sm uppercase tracking-[0.16em] text-burgundy hover:text-olive transition-colors cursor-pointer"
+            >
+              Volver a la invitación
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Acceso con PIN -->
+          <div id="admin-login-box" class="max-w-sm mx-auto py-8 text-center">
+            <div class="w-12 h-12 rounded-full bg-burgundy/5 border border-burgundy/20 flex items-center justify-center mx-auto mb-4 text-burgundy">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+              </svg>
+            </div>
+            <p class="text-lg text-burgundy/85 mb-4">
+              Introduce el código de acceso para ver las respuestas guardadas.
+            </p>
+            <input
+              id="admin-pin-input"
+              type="password"
+              placeholder="Código de acceso"
+              class="w-full text-center tracking-widest uppercase bg-white border border-cream-border focus:border-olive rounded-xl px-4 py-3 text-lg text-burgundy outline-none mb-3"
+            />
+            <p id="admin-pin-error" class="hidden text-sm text-burgundy mb-3">Código incorrecto. Inténtalo de nuevo.</p>
+            <button
+              id="btn-admin-login"
+              type="button"
+              class="w-full bg-olive hover:bg-olive-dark text-cream py-3 rounded-full uppercase tracking-widest text-sm font-medium transition-colors cursor-pointer"
+            >
+              Entrar al panel
+            </button>
+          </div>
+
+          <!-- Contenido del panel autenticado -->
+          <div id="admin-dashboard" class="hidden space-y-6">
+            <!-- Contadores resumen -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+              <div class="bg-cream-warm border border-cream-border rounded-xl p-4 text-center">
+                <span class="block text-3xl font-semibold text-burgundy" id="stat-total">0</span>
+                <span class="block text-xs uppercase tracking-[0.14em] text-olive mt-1">Respuestas</span>
+              </div>
+              <div class="bg-cream-warm border border-cream-border rounded-xl p-4 text-center">
+                <span class="block text-3xl font-semibold text-olive" id="stat-yes">0</span>
+                <span class="block text-xs uppercase tracking-[0.14em] text-olive mt-1">Quieren hotel</span>
+              </div>
+              <div class="bg-cream-warm border border-cream-border rounded-xl p-4 text-center">
+                <span class="block text-3xl font-semibold text-burgundy" id="stat-guests">0</span>
+                <span class="block text-xs uppercase tracking-[0.14em] text-olive mt-1">Personas</span>
+              </div>
+              <div class="bg-cream-warm border border-cream-border rounded-xl p-4 text-center">
+                <span class="block text-3xl font-semibold text-olive" id="stat-rooms">0</span>
+                <span class="block text-xs uppercase tracking-[0.14em] text-olive mt-1">Habitaciones</span>
+              </div>
+            </div>
+
+            <!-- Barra de acciones -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p class="text-sm text-burgundy/70 italic" id="admin-status-text">
+                Sincronizando en tiempo real con la nube...
+              </p>
+              <button
+                id="btn-export-csv"
+                type="button"
+                class="inline-flex items-center gap-2 border border-olive text-olive hover:bg-olive hover:text-cream px-5 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                Exportar CSV
+              </button>
+            </div>
+
+            <!-- Tabla de respuestas -->
+            <div class="overflow-x-auto border border-cream-border rounded-xl bg-white/70">
+              <table class="w-full text-left border-collapse min-w-[600px]">
+                <thead>
+                  <tr class="bg-cream-warm border-b border-cream-border text-xs uppercase tracking-[0.14em] text-olive">
+                    <th class="py-3 px-4 font-semibold">Nombre / Familia</th>
+                    <th class="py-3 px-3 font-semibold text-center">Hotel</th>
+                    <th class="py-3 px-3 font-semibold text-center">Pers.</th>
+                    <th class="py-3 px-3 font-semibold text-center">Hab.</th>
+                    <th class="py-3 px-4 font-semibold">Notas</th>
+                    <th class="py-3 px-3 font-semibold">Fecha</th>
+                    <th class="py-3 px-3 font-semibold text-right">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="responses-tbody" class="divide-y divide-cream-border/70 text-base text-burgundy">
+                  <tr>
+                    <td colspan="7" class="py-8 text-center text-burgundy/50 italic">
+                      Cargando respuestas...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Pie de página discreto con acceso al panel -->
+  <footer class="py-6 text-center px-4">
+    <div class="inline-flex items-center gap-4 text-xs uppercase tracking-[0.2em] text-olive/70">
+      <span>Alojamiento de Boda</span>
+      <span class="text-olive/30">•</span>
+      <button
+        id="btn-open-admin"
+        type="button"
+        class="inline-flex items-center gap-1.5 hover:text-burgundy transition-colors cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        Panel de novios
+      </button>
+    </div>
+  </footer>
+
+  <!-- Modal de confirmación para eliminar registro (sin confirm nativo) -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy/40 backdrop-blur-xs px-4">
+    <div class="bg-cream border border-olive/30 rounded-2xl p-6 max-w-sm w-full shadow-2xl text-center">
+      <h3 class="font-script text-3xl text-burgundy mb-2">¿Eliminar registro?</h3>
+      <p id="delete-modal-text" class="text-base text-burgundy/80 mb-6">
+        Esta acción borrará la respuesta de la nube de forma permanente.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button
+          id="btn-cancel-delete"
+          type="button"
+          class="px-5 py-2 rounded-full border border-cream-border text-burgundy hover:bg-cream-warm text-sm uppercase tracking-wider cursor-pointer"
+        >
+          Cancelar
+        </button>
+        <button
+          id="btn-confirm-delete"
+          type="button"
+          class="px-5 py-2 rounded-full bg-burgundy hover:bg-burgundy-light text-cream text-sm uppercase tracking-wider cursor-pointer"
+        >
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lógica de la aplicación + Firebase Firestore -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // Código de acceso configurable para el Panel de Novios
+    const ADMIN_PIN = 'BODA2026';
+
+    // Variables globales de entorno proporcionadas para Firebase
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'boda-alojamiento-app';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeResponses = null;
+    let cachedResponses = [];
+    let pendingDeleteId = null;
+
+    // Referencias del DOM
+    const views = {
+      welcome: document.getElementById('view-welcome'),
+      form: document.getElementById('view-form'),
+      thanks: document.getElementById('view-thanks'),
+      admin: document.getElementById('view-admin'),
+    };
+
+    function showView(name) {
+      Object.entries(views).forEach(([key, el]) => {
+        if (key === name) {
+          el.classList.remove('view-hidden');
+          el.classList.add('view-active');
+        } else {
+          el.classList.remove('view-active');
+          el.classList.add('view-hidden');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Navegación principal
+    document.getElementById('btn-start').addEventListener('click', () => showView('form'));
+    document.getElementById('btn-back-welcome').addEventListener('click', () => showView('welcome'));
+    document.getElementById('btn-new-response').addEventListener('click', () => {
+      document.getElementById('hotel-form').reset();
+      document.getElementById('hotel-details-panel').classList.remove('open');
+      document.getElementById('form-error').classList.add('hidden');
+      showView('form');
+    });
+
+    // Mostrar/ocultar detalles del hotel dinámicamente
+    const detailsPanel = document.getElementById('hotel-details-panel');
+    document.querySelectorAll('input[name="needsHotel"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        if (e.target.value === 'si') {
+          detailsPanel.classList.add('open');
+        } else {
+          detailsPanel.classList.remove('open');
+        }
+      });
+    });
+
+    // Botones + y - para contadores
+    document.querySelectorAll('.step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        const step = parseInt(btn.dataset.step, 10);
+        const min = parseInt(target.min, 10) || 1;
+        const max = parseInt(target.max, 10) || 20;
+        const next = Math.min(max, Math.max(min, (parseInt(target.value, 10) || min) + step));
+        target.value = next;
+      });
+    });
+
+    // Inicialización de Firebase y Autenticación
+    async function initFirebase() {
+  
+const firebaseConfig = {
+  apiKey: "AIzaSyA1ARcv3jL4AKHITFeYPjEKFAOK8DbqQgg",
+  authDomain: "bodarf-hotel.firebaseapp.com",
+  projectId: "bodarf-hotel",
+  storageBucket: "bodarf-hotel.firebasestorage.app",
+  messagingSenderId: "1012514050192",
+  appId: "1:1012514050192:web:2475531e8e5c1b1d07c815"
+};
+
+ if (!firebaseConfig) {
+        console.warn('Configuración de Firebase no encontrada.');
+        return;
+      }
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+        });
+      } catch (err) {
+        console.error('Error inicializando Firebase:', err);
+      }
+    }
+
+    initFirebase();
+
+    // Ruta pública en Firestore (estricta)
+    function getResponsesCollection() {
+      return collection(db, 'artifacts', appId, 'public', 'data', 'alojamiento_respuestas');
+    }
+
+    // Envío del formulario
+    const hotelForm = document.getElementById('hotel-form');
+    const formError = document.getElementById('form-error');
+    const btnSubmit = document.getElementById('btn-submit');
+    const submitText = document.getElementById('submit-text');
+    const submitSpinner = document.getElementById('submit-spinner');
+
+    hotelForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+
+      const name = document.getElementById('guest-name').value.trim();
+      const selectedOption = document.querySelector('input[name="needsHotel"]:checked');
+
+      if (!name) {
+        formError.textContent = 'Por favor, indica vuestro nombre y apellidos.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      if (!selectedOption) {
+        formError.textContent = 'Por favor, indícanos si necesitaréis alojamiento en el hotel.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      const wantsHotel = selectedOption.value === 'si';
+      const guestCount = wantsHotel ? Math.max(1, parseInt(document.getElementById('guest-count').value, 10) || 1) : 0;
+      const roomCount = wantsHotel ? Math.max(1, parseInt(document.getElementById('room-count').value, 10) || 1) : 0;
+      const notes = wantsHotel ? document.getElementById('guest-notes').value.trim() : '';
+
+      const payload = {
+        name,
+        wantsHotel,
+        guestCount,
+        roomCount,
+        notes,
+        createdAt: new Date().toISOString(),
+      };
+
+      btnSubmit.disabled = true;
+      submitText.textContent = 'Guardando...';
+      submitSpinner.classList.remove('hidden');
+
+      try {
+        if (!db || !currentUser) {
+          await initFirebase();
+        }
+        if (!db || !currentUser) {
+          throw new Error('No se pudo conectar con la nube en este momento.');
+        }
+
+        await addDoc(getResponsesCollection(), payload);
+
+        const thanksMsg = document.getElementById('thanks-message');
+        if (wantsHotel) {
+          thanksMsg.textContent = `Gracias, ${name}. Hemos anotado ${guestCount} ${guestCount === 1 ? 'persona' : 'personas'} y ${roomCount} ${roomCount === 1 ? 'habitación' : 'habitaciones'}. ¡Qué ganas de celebrarlo juntos!`;
+        } else {
+          thanksMsg.textContent = `Gracias, ${name}, por confirmarnos que no necesitaréis hotel. ¡Nos vemos muy pronto para celebrarlo juntos!`;
+        }
+
+        showView('thanks');
+      } catch (err) {
+        console.error('Error guardando respuesta:', err);
+        formError.textContent = 'Ha ocurrido un error al guardar tu respuesta. Por favor, inténtalo de nuevo.';
+        formError.classList.remove('hidden');
+      } finally {
+        btnSubmit.disabled = false;
+        submitText.textContent = 'Enviar respuesta';
+        submitSpinner.classList.add('hidden');
+      }
+    });
+
+    // =============================================
+    // PANEL DE NOVIOS (ADMINISTRACIÓN)
+    // =============================================
+    const adminLoginBox = document.getElementById('admin-login-box');
+    const adminDashboard = document.getElementById('admin-dashboard');
+    const adminPinInput = document.getElementById('admin-pin-input');
+    const adminPinError = document.getElementById('admin-pin-error');
+    const tbody = document.getElementById('responses-tbody');
+    const adminStatusText = document.getElementById('admin-status-text');
+
+    document.getElementById('btn-open-admin').addEventListener('click', () => {
+      showView('admin');
+    });
+
+    document.getElementById('btn-close-admin').addEventListener('click', () => {
+      showView('welcome');
+    });
+
+    function attemptAdminLogin() {
+      const val = adminPinInput.value.trim().toUpperCase();
+      if (val === ADMIN_PIN) {
+        adminPinError.classList.add('hidden');
+        adminLoginBox.classList.add('hidden');
+        adminDashboard.classList.remove('hidden');
+        subscribeToResponses();
+      } else {
+        adminPinError.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('btn-admin-login').addEventListener('click', attemptAdminLogin);
+    adminPinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') attemptAdminLogin();
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '-';
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('es-ES', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+        });
+      } catch {
+        return '-';
+      }
+    }
+
+    function renderResponses(items) {
+      cachedResponses = items;
+
+      // Ordenar en memoria (más recientes primero)
+      items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+      const total = items.length;
+      const yesItems = items.filter((r) => r.wantsHotel);
+      const totalGuests = yesItems.reduce((sum, r) => sum + (Number(r.guestCount) || 0), 0);
+      const totalRooms = yesItems.reduce((sum, r) => sum + (Number(r.roomCount) || 0), 0);
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-yes').textContent = yesItems.length;
+      document.getElementById('stat-guests').textContent = totalGuests;
+      document.getElementById('stat-rooms').textContent = totalRooms;
+
+      if (items.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center text-burgundy/50 italic">
+              Aún no hay respuestas registradas.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items
+        .map((r) => {
+          const badge = r.wantsHotel
+            ? '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs uppercase tracking-wider bg-olive/15 text-olive font-semibold">Sí</span>'
+            : '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs uppercase tracking-wider bg-burgundy/10 text-burgundy font-semibold">No</span>';
+
+          return `
+            <tr class="hover:bg-cream-warm/60 transition-colors">
+              <td class="py-3 px-4 font-semibold">${escapeHtml(r.name)}</td>
+              <td class="py-3 px-3 text-center">${badge}</td>
+              <td class="py-3 px-3 text-center">${r.wantsHotel ? escapeHtml(r.guestCount) : '-'}</td>
+              <td class="py-3 px-3 text-center">${r.wantsHotel ? escapeHtml(r.roomCount) : '-'}</td>
+              <td class="py-3 px-4 text-sm italic text-burgundy/80 max-w-[220px] break-words">${r.notes ? escapeHtml(r.notes) : '-'}</td>
+              <td class="py-3 px-3 text-sm text-burgundy/70 whitespace-nowrap">${formatDate(r.createdAt)}</td>
+              <td class="py-3 px-3 text-right">
+                <button
+                  type="button"
+                  data-id="${escapeHtml(r.id)}"
+                  data-name="${escapeHtml(r.name)}"
+                  class="btn-delete-row text-xs uppercase tracking-wider text-burgundy/60 hover:text-burgundy underline cursor-pointer"
+                >
+                  Borrar
+                </button>
+              </td>
+            </tr>`;
+        })
+        .join('');
+
+      document.querySelectorAll('.btn-delete-row').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pendingDeleteId = btn.dataset.id;
+          document.getElementById('delete-modal-text').textContent = `¿Seguro que quieres eliminar la respuesta de "${btn.dataset.name}"?`;
+          document.getElementById('delete-modal').classList.remove('hidden');
+          document.getElementById('delete-modal').classList.add('flex');
+        });
+      });
+    }
+
+    async function subscribeToResponses() {
+      if (!db || !currentUser) {
+        await initFirebase();
+      }
+      if (!db || !currentUser) {
+        adminStatusText.textContent = 'Error de conexión con la nube.';
+        return;
+      }
+
+      if (unsubscribeResponses) {
+        unsubscribeResponses();
+      }
+
+      unsubscribeResponses = onSnapshot(
+        getResponsesCollection(),
+        (snapshot) => {
+          const items = snapshot.docs.map((d) => ({
+            id: d.id,
+            ...d.data(),
+          }));
+          adminStatusText.textContent = 'Sincronizado en tiempo real con la nube';
+          renderResponses(items);
+        },
+        (error) => {
+          console.error('Error escuchando respuestas:', error);
+          adminStatusText.textContent = 'No se pudieron cargar las respuestas.';
+        }
+      );
+    }
+
+    // Modal de eliminación
+    const deleteModal = document.getElementById('delete-modal');
+    document.getElementById('btn-cancel-delete').addEventListener('click', () => {
+      pendingDeleteId = null;
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+    });
+
+    document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
+      if (!pendingDeleteId || !db || !currentUser) return;
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'alojamiento_respuestas', pendingDeleteId));
+      } catch (err) {
+        console.error('Error eliminando registro:', err);
+      } finally {
+        pendingDeleteId = null;
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+      }
+    });
+
+    // Exportar a CSV
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      if (!cachedResponses.length) return;
+      const headers = ['Nombre', 'Quiere Hotel', 'Personas', 'Habitaciones', 'Notas', 'Fecha'];
+      const rows = cachedResponses.map((r) => [
+        `"${String(r.name || '').replace(/"/g, '""')}"`,
+        r.wantsHotel ? 'Sí' : 'No',
+        r.wantsHotel ? r.guestCount : 0,
+        r.wantsHotel ? r.roomCount : 0,
+        `"${String(r.notes || '').replace(/"/g, '""')}"`,
+        formatDate(r.createdAt),
+      ]);
+
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map((e) => e.join(';'))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', 'alojamiento_boda.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
